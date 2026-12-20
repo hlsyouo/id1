@@ -92,7 +92,7 @@
 
             /* 1단: 좌측 리스트 */
             .work-list {
-                width: clamp(15rem, 16vw, 22rem);
+                width: clamp(14.5rem, 17vw, 21rem);
                 flex-shrink: 0;
                 align-self: flex-start;
                 height: 100%;
@@ -118,9 +118,19 @@
                 color: var(--muted-color);
                 cursor: pointer;
                 display: flex;
-                align-items: center;
+                align-items: flex-start;
                 justify-content: space-between;
-                gap: 8px;
+                gap: 12px;
+            }
+
+            .work-item > span:first-child {
+                flex: 1;
+                min-width: 0;
+                max-width: 15.5rem;
+                line-height: 1.35;
+                white-space: normal;
+                word-break: keep-all;
+                overflow-wrap: break-word;
             }
 
             .work-item .en {
@@ -140,6 +150,8 @@
             }
 
             .preview-tag {
+                flex-shrink: 0;
+                margin-top: 3px;
                 font-size: 10px;
                 font-weight: 600;
                 letter-spacing: 0.02em;
@@ -182,6 +194,7 @@
             }
 
             .hero-link {
+                position: relative;
                 display: block;
                 width: 100%;
                 aspect-ratio: 16 / 9;
@@ -195,6 +208,27 @@
                 height: 100%;
                 object-fit: cover;
                 display: block;
+            }
+
+            .hero-hint {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                z-index: 2;
+                padding: 4px 8px;
+                font-size: 13px;
+                line-height: 1.4;
+                color: #ffffff;
+                background-color: rgba(255, 255, 255, 0.14);
+                backdrop-filter: blur(12px) saturate(140%);
+                -webkit-backdrop-filter: blur(12px) saturate(140%);
+                pointer-events: none;
+            }
+
+            @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+                .hero-hint {
+                    background-color: rgba(0, 0, 0, 0.6);
+                }
             }
 
             .work-meta {
@@ -319,10 +353,16 @@
                 .work-item,
                 .work-item.selected {
                     flex-shrink: 0;
+                    align-items: center;
                     padding: 14px 0;
                     margin: 0;
                     font-size: 15px;
                     background-color: transparent;
+                }
+
+                .work-item > span:first-child {
+                    max-width: none;
+                    white-space: nowrap;
                 }
 
                 .work-item.selected {
@@ -396,6 +436,7 @@
                 <section class="work-detail">
                     <div class="detail-stage" id="detailStage">
                         <a id="heroLink" class="hero-link" href="#" target="_blank" rel="noopener noreferrer" title="YouTube에서 영상 보기">
+                            <span class="hero-hint">클릭 시 해당 영상 링크로 이동합니다.</span>
                             <img id="heroImg" src="만두아저씨배경4.png" alt="작업 대표 이미지">
                         </a>
 
