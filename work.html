@@ -10,18 +10,10 @@
         <style>
             @font-face {
                 font-family: 'BrandFont';
-                src: local('Inter'), local('Inter Variable');
+                src: local('Inter Variable'), local('Inter');
                 font-weight: 100 700;
                 font-style: normal;
                 unicode-range: U+0000-00FF, U+2000-206F, U+2070-218F, U+2C60-2C7F, U+A720-A7FF;
-            }
-
-            @font-face {
-                font-family: 'BrandFont';
-                src: local('Noto Sans KR'), local('NotoSansKR');
-                font-weight: 100 700;
-                font-style: normal;
-                unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF;
             }
 
             :root {
@@ -34,14 +26,16 @@
                 --accent-color: #f24133;
                 --muted-color: #5b5b5b;
                 --border-color: #dcdcdc;
+                --kr-weight: 400;
+                --font-sans: 'BrandFont', 'Inter', 'Noto Sans KR', sans-serif;
             }
 
             * {
                 box-sizing: border-box;
                 margin: 0;
                 padding: 0;
-                font-family: 'BrandFont', 'Inter', 'Noto Sans KR', sans-serif;
-                letter-spacing: -0.02em;
+                font-family: var(--font-sans);
+                letter-spacing: -0.015em;
                 font-synthesis-weight: none;
             }
 
@@ -51,7 +45,9 @@
                 overflow: hidden;
                 background-color: var(--bg-color);
                 color: var(--text-color);
+                font-weight: var(--kr-weight);
                 -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
             }
 
             nav {
@@ -66,7 +62,7 @@
                 padding: 0 var(--edge);
                 border-bottom: 1px solid var(--border-color);
                 font-size: 15px;
-                font-weight: 500;
+                font-weight: var(--kr-weight);
                 background-color: var(--bg-color);
             }
 
@@ -75,6 +71,7 @@
                 text-decoration: none;
                 padding: 4px 8px;
                 white-space: nowrap;
+                font-weight: var(--kr-weight);
             }
 
             nav a:hover,
@@ -115,7 +112,7 @@
                 padding: 9px var(--edge);
                 margin: 0;
                 font-size: 16px;
-                font-weight: 500;
+                font-weight: var(--kr-weight);
                 color: var(--muted-color);
                 cursor: pointer;
                 display: flex;
@@ -258,6 +255,7 @@
             .work-desc {
                 width: 100%;
                 font-size: 13px;
+                font-weight: var(--kr-weight);
                 line-height: 1.6;
                 color: #2f2f2f;
                 white-space: pre-line;
@@ -268,6 +266,7 @@
                 margin-top: 16px;
                 text-align: left;
                 font-size: 12px;
+                font-weight: var(--kr-weight);
                 line-height: 1.45;
                 color: var(--muted-color);
             }
@@ -305,6 +304,7 @@
                 right: var(--edge);
                 text-align: right;
                 font-size: 11px;
+                font-weight: var(--kr-weight);
                 color: var(--text-color);
                 pointer-events: none;
             }
