@@ -28,6 +28,7 @@
             :root {
                 --edge: 24px;
                 --nav-height: 48px;
+                --footer-height: 42px;
                 --sky-bg: #4da9ff;
                 --red-bg: #f24133;
                 --stage-bg: #ffffff;
@@ -60,7 +61,7 @@
 
             body.is-dropping nav {
                 position: relative;
-                z-index: 30;
+                z-index: 40;
                 height: var(--nav-height);
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -134,24 +135,33 @@
 
             .drop-stage {
                 position: fixed;
-                inset: var(--nav-height) 0 0;
+                inset: var(--nav-height) 0 var(--footer-height);
                 z-index: 20;
                 display: none;
                 overflow-x: hidden;
                 overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
                 background-color: var(--stage-bg);
             }
 
-            .stage-hint {
+            .stage-hint-bar {
                 display: none;
             }
 
-            body.is-dropping .stage-hint {
-                display: block;
-                position: fixed;
-                top: calc(var(--nav-height) + 16px);
-                left: var(--edge);
-                z-index: 25;
+            body.is-dropping .stage-hint-bar {
+                display: flex;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                left: 0;
+                width: 100%;
+                z-index: 35;
+                padding: 14px var(--edge) 12px;
+                background-color: var(--stage-bg);
+                pointer-events: none;
+            }
+
+            .stage-hint {
                 text-align: left;
                 font-size: clamp(24px, 2.6vw, 38px);
                 font-weight: 700;
@@ -159,14 +169,22 @@
                 letter-spacing: -0.025em;
                 color: var(--red-bg);
                 white-space: nowrap;
-                pointer-events: none;
                 opacity: 0;
+            }
+
+            body.is-dropping.sem1 .stage-hint {
+                color: var(--sky-bg);
+            }
+
+            body.is-dropping.sem2 .stage-hint {
+                color: var(--red-bg);
             }
 
             #physicsLayer {
                 position: relative;
                 width: 100%;
                 min-height: 100%;
+                z-index: 1;
             }
 
             body.is-dropping .split-hero {
@@ -181,6 +199,7 @@
                 position: absolute;
                 left: 0;
                 top: 0;
+                z-index: 1;
                 padding: 6px 13px;
                 color: #ffffff;
                 font-size: clamp(14px, 1.45vw, 19px);
@@ -221,18 +240,25 @@
 
             footer {
                 position: fixed;
-                z-index: 30;
-                bottom: 14px;
-                left: var(--edge);
-                right: var(--edge);
+                z-index: 40;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--footer-height);
+                padding: 0 var(--edge);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
                 text-align: right;
                 font-size: 11px;
                 color: var(--ink);
+                background-color: transparent;
                 pointer-events: none;
             }
 
             body.is-dropping footer {
                 color: var(--dark-ink);
+                background-color: var(--stage-bg);
             }
 
             .drop-stage::-webkit-scrollbar {
@@ -279,7 +305,9 @@
         </main>
 
         <section class="drop-stage" id="dropStage" aria-label="작품 드롭 스테이지">
-            <p class="stage-hint" id="stageHint"></p>
+            <div class="stage-hint-bar">
+                <p class="stage-hint" id="stageHint"></p>
+            </div>
             <div id="physicsLayer"></div>
         </section>
 
@@ -384,14 +412,25 @@
                 bodies = [];
                 physicsLayerEl.innerHTML = "";
                 physicsLayerEl.style.height = "100%";
+                document.body.classList.remove("sem1", "sem2");
+            }
+
+            function getViewportSpeedScale(stageW) {
+                // 큰 화면(>= 1720px)은 기존 템포 유지, 맥북·폰 등 작은 화면은 부드럽게 감속
+                if (stageW <= 700) return 0.56;
+                if (stageW <= 1440) return 0.68;
+                const t = Math.min(1, (stageW - 1440) / 280);
+                return 0.68 + t * 0.32;
             }
 
             function startSemesterDrop(semester) {
                 stopPhysics();
-                document.body.classList.add("is-dropping");
+                document.body.classList.add("is-dropping", semester === 1 ? "sem1" : "sem2");
 
                 const stageW = dropStageEl.clientWidth || window.innerWidth;
-                const viewportH = dropStageEl.clientHeight || (window.innerHeight - 48);
+                const speedScale = getViewportSpeedScale(stageW);
+                const hintBarH = document.querySelector(".stage-hint-bar")?.offsetHeight || 64;
+                const viewportH = Math.max(240, (dropStageEl.clientHeight || (window.innerHeight - 90)) - hintBarH);
                 const labels = semester === 1 ? SEM1_PLACEHOLDERS : SEM2_WORKS;
                 const isSem2 = semester === 2;
                 const paddingX = Math.min(24, stageW * 0.03);
@@ -421,20 +460,21 @@
                     const minX = paddingX + (bw - w) * 0.5;
                     const maxX = Math.max(minX, stageW - paddingX - w - (bw - w) * 0.5);
                     const x = minX + Math.random() * (maxX - minX);
-                    const startY = -bh - 30 - (idx % 3) * 28;
+                    const startY = -bh - 36 - (idx % 3) * 32;
 
                     const body = {
                         el,
                         x,
                         y: startY,
-                        vx: (Math.random() - 0.5) * 2.2,
-                        vy: 0.6 + Math.random() * 0.8,
+                        vx: (Math.random() - 0.5) * 2.2 * speedScale,
+                        vy: (1.4 + Math.random() * 1.2) * speedScale,
                         angle,
-                        vAngle: (Math.random() - 0.5) * 0.8,
+                        vAngle: 0,
                         w,
                         h,
                         active: false,
-                        settled: false
+                        settled: false,
+                        restFrames: 0
                     };
                     bodies.push(body);
 
@@ -445,11 +485,11 @@
                         body.el.style.opacity = "1";
                         const i = spawnTimers.indexOf(timer);
                         if (i !== -1) spawnTimers.splice(i, 1);
-                    }, idx * 95);
+                    }, idx * 85);
                     spawnTimers.push(timer);
                 });
 
-                const hintDelay = labels.length * 95 + 500;
+                const hintDelay = labels.length * 85 + 500;
                 const hintStartTimer = setTimeout(() => {
                     typeStageHint("상자를 클릭해보세요.");
                 }, hintDelay);
@@ -458,50 +498,64 @@
                 const usableW = Math.max(240, stageW - paddingX * 2);
                 const layerHeight = Math.max(viewportH, (estimatedArea / usableW) * 1.18 + 120);
                 physicsLayerEl.style.height = `${layerHeight}px`;
-                dropStageEl.scrollTop = Math.max(0, layerHeight - viewportH);
 
-                const gravity = 0.42;
-                const maxSpeed = 16;
-                const bounce = 0.28;
-                const frictionX = 0.91;
-                const frictionAngle = 0.88;
+                // 큰 화면 템포 유지, 맥북·폰 등 작은 화면만 감속 적용
+                const gravity = 0.65 * speedScale * speedScale;
+                const maxSpeed = 22 * speedScale;
+                const bounce = 0.16;
+                const frictionX = 0.94;
+                const bounceThreshold = 3.2 * speedScale;
+                const footerKeepout = 0;
+                const floorY = layerHeight - footerKeepout;
                 let settledFrames = 0;
+                let initialScrollDone = false;
 
                 function step() {
-                    const floorY = layerHeight - 48;
+                    if (!initialScrollDone) {
+                        dropStageEl.scrollTop = Math.max(0, physicsLayerEl.offsetHeight - viewportH);
+                        initialScrollDone = true;
+                    }
+
                     let anyMoving = false;
+                    let activeCount = 0;
 
                     for (let i = 0; i < bodies.length; i++) {
                         const b = bodies[i];
-                        if (!b.active || b.settled) continue;
+                        if (!b.active) continue;
+                        activeCount++;
+                        if (b.settled) continue;
 
                         anyMoving = true;
                         b.vy = Math.min(maxSpeed, b.vy + gravity);
                         b.vx *= frictionX;
-                        b.vAngle *= frictionAngle;
+                        b.vAngle = 0;
 
                         b.x += b.vx;
                         b.y += b.vy;
-                        b.angle += b.vAngle;
 
                         const bounds = getRotatedBounds(b);
                         if (bounds.left < paddingX) {
                             b.x += paddingX - bounds.left;
-                            b.vx = Math.abs(b.vx) * bounce;
+                            b.vx = Math.abs(b.vx) * 0.35;
                         }
                         if (bounds.right > stageW - paddingX) {
                             b.x -= bounds.right - (stageW - paddingX);
-                            b.vx = -Math.abs(b.vx) * bounce;
+                            b.vx = -Math.abs(b.vx) * 0.35;
                         }
                         if (bounds.bottom > floorY) {
                             b.y -= bounds.bottom - floorY;
-                            b.vy = Math.abs(b.vy) > 1.2 ? -Math.abs(b.vy) * bounce : 0;
-                            b.vx *= 0.75;
-                            b.vAngle *= 0.7;
+                            if (b.vy > bounceThreshold) {
+                                b.vy = -b.vy * bounce;
+                            } else {
+                                b.vy = 0;
+                            }
+                            b.vx *= 0.65;
                         }
                     }
 
-                    // 겹침 방지 반복 해결 (회전 박스 기준 무겹침)
+                    const allSpawned = bodies.length > 0 && activeCount === bodies.length;
+
+                    // 겹침 방지 반복 해결 (각도 변화 없음)
                     for (let iter = 0; iter < 6; iter++) {
                         for (let i = 0; i < bodies.length; i++) {
                             const a = bodies[i];
@@ -525,13 +579,17 @@
                                         if (ba.top < bb.top) {
                                             a.y -= overlapY * shareA;
                                             b.y += overlapY * shareB;
-                                            if (!a.settled && a.vy > 0) a.vy = -a.vy * bounce * 0.5;
+                                            if (!a.settled) {
+                                                a.vy = a.vy > bounceThreshold ? -a.vy * bounce * 0.5 : 0;
+                                            }
                                             if (!b.settled && b.vy < 0) b.vy = 0;
                                         } else {
                                             a.y += overlapY * shareA;
                                             b.y -= overlapY * shareB;
+                                            if (!b.settled) {
+                                                b.vy = b.vy > bounceThreshold ? -b.vy * bounce * 0.5 : 0;
+                                            }
                                             if (!a.settled && a.vy < 0) a.vy = 0;
-                                            if (!b.settled && b.vy > 0) b.vy = -b.vy * bounce * 0.5;
                                         }
                                     } else {
                                         if (ba.left < bb.left) {
@@ -541,11 +599,9 @@
                                             a.x += overlapX * shareA;
                                             b.x -= overlapX * shareB;
                                         }
-                                        a.vx *= 0.6;
-                                        b.vx *= 0.6;
+                                        if (!a.settled) a.vx *= 0.45;
+                                        if (!b.settled) b.vx *= 0.45;
                                     }
-                                    a.vAngle *= 0.7;
-                                    b.vAngle *= 0.7;
                                 }
                             }
                         }
@@ -564,28 +620,33 @@
                         }
                     }
 
-                    let activeCount = 0;
                     let settledCount = 0;
                     for (let i = 0; i < bodies.length; i++) {
                         const b = bodies[i];
                         if (!b.active) continue;
-                        activeCount++;
 
-                        const speed = Math.hypot(b.vx, b.vy) + Math.abs(b.vAngle);
-                        if (speed < 0.12 && b.y >= -10) {
-                            b.vx = 0;
-                            b.vy = 0;
-                            b.vAngle = 0;
-                            b.settled = true;
-                            settledCount++;
+                        if (!b.settled) {
+                            const speed = Math.hypot(b.vx, b.vy);
+                            if (speed < 0.55 * speedScale && b.y >= -10) {
+                                b.restFrames++;
+                                if (b.restFrames >= 10) {
+                                    b.vx = 0;
+                                    b.vy = 0;
+                                    b.vAngle = 0;
+                                    b.settled = true;
+                                }
+                            } else {
+                                b.restFrames = 0;
+                            }
                         }
+
+                        if (b.settled) settledCount++;
                         b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(2)}deg)`;
                     }
 
-                    const allSpawned = bodies.length > 0 && activeCount === bodies.length;
                     if (allSpawned && settledCount === bodies.length && !anyMoving) {
                         settledFrames++;
-                        if (settledFrames > 10) {
+                        if (settledFrames > 8) {
                             rafId = null;
                             return;
                         }
