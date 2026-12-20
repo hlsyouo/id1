@@ -3,9 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Work | 기초모션그래픽디자인</title>
+        <title>Home | 기초모션그래픽디자인</title>
         <meta name="description" content="서울여자대학교 산업디자인학과 '기초모션그래픽디자인' 수업의 작업물들을 담은 웹사이트입니다.">
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <meta name="keywords" content="서울여자대학교, 산업디자인학과, 모션그래픽, 모션, 디자인">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <style>
             @font-face {
@@ -26,14 +27,13 @@
 
             :root {
                 --edge: 24px;
-                --highlight-gap: clamp(1.5rem, 2vw, 2.75rem);
                 --nav-height: 48px;
-                --bg-color: #ffffff;
-                --text-color: #141414;
-                --sky-color: #4da9ff;
-                --accent-color: #f24133;
-                --muted-color: #5b5b5b;
-                --border-color: #dcdcdc;
+                --footer-height: 42px;
+                --sky-bg: #4da9ff;
+                --red-bg: #f24133;
+                --stage-bg: #ffffff;
+                --ink: #ffffff;
+                --dark-ink: #141414;
             }
 
             * {
@@ -49,14 +49,19 @@
             body {
                 height: 100%;
                 overflow: hidden;
-                background-color: var(--bg-color);
-                color: var(--text-color);
+                background-color: var(--stage-bg);
+                color: var(--dark-ink);
                 -webkit-font-smoothing: antialiased;
             }
 
+            /* 메인에서는 네비 숨김, 박스 페이지에서만 표시 */
             nav {
+                display: none;
+            }
+
+            body.is-dropping nav {
                 position: relative;
-                z-index: 30;
+                z-index: 40;
                 height: var(--nav-height);
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -64,14 +69,14 @@
                 justify-items: center;
                 gap: clamp(16px, 4vw, 72px);
                 padding: 0 var(--edge);
-                border-bottom: 1px solid var(--border-color);
                 font-size: 15px;
                 font-weight: 500;
-                background-color: var(--bg-color);
+                color: var(--dark-ink);
+                background-color: var(--stage-bg);
             }
 
             nav a {
-                color: var(--text-color);
+                color: inherit;
                 text-decoration: none;
                 padding: 4px 8px;
             }
@@ -82,700 +87,585 @@
                 text-underline-offset: 4px;
             }
 
-            /* 2단 프레임: 좌측 리스트 | 우측(상세 + 하이라이트 통합 스크롤) */
-            .work-layout {
+            .split-hero {
+                position: fixed;
+                inset: 0;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                z-index: 10;
+            }
+
+            .split-panel {
+                position: relative;
+                border: none;
+                background: none;
+                color: var(--ink);
+                cursor: pointer;
                 display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 36px clamp(28px, 6vw, 84px) 52px;
+                text-align: left;
+            }
+
+            .split-panel.sem1 {
+                background-color: var(--sky-bg);
+            }
+
+            .split-panel.sem2 {
+                background-color: var(--red-bg);
+            }
+
+            .panel-label {
                 width: 100%;
-                height: calc(100vh - var(--nav-height));
-                padding-left: 0;
+                text-align: center;
+                font-size: clamp(18px, 2vw, 28px);
+                font-weight: 700;
+                letter-spacing: -0.01em;
             }
 
-            /* 1단: 좌측 리스트 */
-            .work-list {
-                width: clamp(14.5rem, 17vw, 21rem);
-                flex-shrink: 0;
-                align-self: flex-start;
-                height: 100%;
+            .panel-num {
+                margin: auto 0;
+                font-size: clamp(140px, 24vw, 340px);
+                font-weight: 400;
+                line-height: 0.85;
+                user-select: none;
+            }
+
+            .drop-stage {
+                position: fixed;
+                inset: var(--nav-height) 0 var(--footer-height);
+                z-index: 20;
+                display: none;
+                overflow-x: hidden;
                 overflow-y: auto;
-                padding: 18px 0;
-                border-right: 1px solid var(--border-color);
-                scrollbar-width: none;
-                -ms-overflow-style: none;
+                -webkit-overflow-scrolling: touch;
+                background-color: var(--stage-bg);
             }
 
-            .work-list::-webkit-scrollbar {
-                width: 0;
-                height: 0;
+            .stage-hint-bar {
                 display: none;
             }
 
-            .work-item {
-                list-style: none;
-                padding: 9px var(--edge);
-                margin: 0;
-                font-size: 16px;
-                font-weight: 500;
-                color: var(--muted-color);
-                cursor: pointer;
+            body.is-dropping .stage-hint-bar {
                 display: flex;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 12px;
-            }
-
-            .work-item > span:first-child {
-                flex: 1;
-                min-width: 0;
-                max-width: 15.5rem;
-                line-height: 1.35;
-                white-space: normal;
-                word-break: keep-all;
-                overflow-wrap: break-word;
-            }
-
-            .work-item .en {
-                font-weight: 400;
-            }
-
-            .work-item.previewing:not(.selected) {
-                color: var(--accent-color);
-            }
-
-            .work-item.selected {
-                background-color: var(--accent-color);
-                color: #ffffff;
-                font-weight: 600;
-                padding: 9px var(--edge);
-                margin: 0;
-            }
-
-            .preview-tag {
-                flex-shrink: 0;
-                margin-top: 3px;
-                font-size: 10px;
-                font-weight: 600;
-                letter-spacing: 0.02em;
-                color: var(--accent-color);
-                opacity: 0;
-            }
-
-            .work-item.previewing:not(.selected) .preview-tag {
-                opacity: 1;
-            }
-
-            /* 중앙 + 우측 통합 스크롤 영역 */
-            .content-scroll {
-                flex: 1;
-                min-width: 0;
-                height: 100%;
-                overflow-y: auto;
-                display: flex;
-                justify-content: flex-start;
-                align-items: flex-start;
-                padding: 18px var(--edge) 36px var(--edge);
-            }
-
-            /* 중앙(좌측): 상세 영역 */
-            .work-detail {
-                flex: 1;
-                min-width: 0;
-                margin-right: var(--highlight-gap);
-            }
-
-            .detail-stage {
+                align-items: center;
+                position: sticky;
+                top: 0;
+                left: 0;
                 width: 100%;
-                margin-left: 0;
-                margin-right: auto;
-                text-align: left;
-            }
-
-            .detail-stage.is-preview {
-                opacity: 0.94;
-            }
-
-            .hero-link {
-                position: relative;
-                display: block;
-                width: 100%;
-                aspect-ratio: 16 / 9;
-                background-color: #000000;
-                overflow: hidden;
-                margin-bottom: 20px;
-            }
-
-            .hero-link img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-
-            .hero-hint {
-                position: absolute;
-                top: 12px;
-                left: 12px;
-                z-index: 2;
-                padding: 4px 8px;
-                font-size: 13px;
-                line-height: 1.4;
-                color: #ffffff;
-                background-color: rgba(255, 255, 255, 0.14);
-                backdrop-filter: blur(12px) saturate(140%);
-                -webkit-backdrop-filter: blur(12px) saturate(140%);
+                z-index: 35;
+                padding: 14px var(--edge) 12px;
+                background-color: transparent;
                 pointer-events: none;
             }
 
-            @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-                .hero-hint {
-                    background-color: rgba(0, 0, 0, 0.6);
-                }
-            }
-
-            .work-meta {
-                width: 100%;
-                display: flex;
-                justify-content: flex-start;
-                align-items: flex-start;
-            }
-
-            .work-text {
-                width: 100%;
-                max-width: 68ch;
-                min-width: 0;
-            }
-
-            .work-title {
-                font-size: 23px;
-                font-weight: 600;
-                margin-bottom: 8px;
-            }
-
-            .work-title .en {
-                font-weight: 400;
-            }
-
-            .work-desc {
-                width: 100%;
-                font-size: 13px;
-                line-height: 1.6;
-                color: #2f2f2f;
-                white-space: pre-line;
-                overflow-wrap: break-word;
-            }
-
-            .work-author {
-                margin-top: 16px;
+            .stage-hint {
                 text-align: left;
-                font-size: 12px;
-                line-height: 1.45;
-                color: var(--muted-color);
+                font-size: clamp(24px, 2.6vw, 38px);
+                font-weight: 700;
+                line-height: 1.08;
+                letter-spacing: -0.025em;
+                color: var(--red-bg);
+                white-space: nowrap;
+                opacity: 0;
             }
 
-            /* 우측 끝: 하이라이트 1열 스트립 */
-            .highlight-column {
-                width: clamp(14.125rem, 16vw, 22rem);
-                flex-shrink: 0;
+            body.is-dropping.sem1 .stage-hint {
+                color: var(--sky-bg);
             }
 
-            .highlight-grid {
-                display: flex;
-                flex-direction: column;
-                gap: var(--highlight-gap);
+            body.is-dropping.sem2 .stage-hint {
+                color: var(--red-bg);
             }
 
-            .highlight-grid img {
+            #physicsLayer {
+                position: relative;
                 width: 100%;
-                height: auto;
-                aspect-ratio: auto;
-                object-fit: contain;
-                background-color: #000000;
+                min-height: 100%;
+                z-index: 1;
+            }
+
+            body.is-dropping .split-hero {
+                display: none;
+            }
+
+            body.is-dropping .drop-stage {
                 display: block;
             }
 
-            .highlight-column.is-preview .highlight-grid img {
-                filter: saturate(0.85);
+            .physics-box {
+                position: absolute;
+                left: 0;
+                top: 0;
+                z-index: 1;
+                padding: 6px 13px;
+                color: #ffffff;
+                font-size: clamp(14px, 1.45vw, 19px);
+                font-weight: 600;
+                white-space: pre;
+                user-select: none;
+                will-change: transform;
+                border: 1px solid transparent;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transform-origin: center center;
+                opacity: 0;
+            }
+
+            .physics-box .en {
+                font-family: 'Inter', sans-serif;
+                font-weight: 400;
+            }
+
+            .physics-box.sem1 {
+                background-color: var(--sky-bg);
+                cursor: default;
+            }
+
+            .physics-box.sem2 {
+                background-color: var(--red-bg);
+                cursor: pointer;
+            }
+
+            .physics-box.sem2:hover {
+                background-color: #ffffff;
+                color: var(--red-bg);
+                border-color: var(--red-bg);
+                box-shadow: inset 0 0 0 0.5px var(--red-bg);
             }
 
             footer {
                 position: fixed;
-                z-index: 30;
-                bottom: 14px;
-                left: var(--edge);
-                right: var(--edge);
+                z-index: 40;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--footer-height);
+                padding: 0 var(--edge);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
                 text-align: right;
                 font-size: 11px;
-                color: var(--text-color);
+                color: var(--ink);
+                background-color: transparent;
                 pointer-events: none;
             }
 
-            .content-scroll::-webkit-scrollbar {
+            body.is-dropping footer {
+                color: var(--dark-ink);
+                background-color: transparent;
+            }
+
+            .drop-stage::-webkit-scrollbar {
                 width: 4px;
             }
 
-            .content-scroll::-webkit-scrollbar-thumb {
+            .drop-stage::-webkit-scrollbar-thumb {
                 background: #cccccc;
             }
 
-            @media (max-width: 900px) {
-                html,
-                body {
-                    overflow: auto;
+            @media (max-width: 700px) {
+                .split-hero {
+                    grid-template-columns: 1fr;
+                    grid-template-rows: 1fr 1fr;
                 }
 
-                nav {
-                    gap: 8px;
-                    padding: 0 12px;
-                    font-size: 14px;
+                .split-panel {
+                    padding: 24px 28px 44px;
                 }
 
-                .work-layout {
-                    flex-direction: column;
-                    height: auto;
-                    padding-left: 0;
-                }
-
-                .work-list {
-                    display: flex;
-                    flex-direction: row;
-                    align-items: center;
-                    width: 100%;
-                    height: auto;
-                    overflow-x: auto;
-                    overflow-y: hidden;
-                    white-space: nowrap;
-                    padding: 0 var(--edge);
-                    gap: 20px;
-                    border-right: none;
-                    border-bottom: 1px solid var(--border-color);
-                    -webkit-overflow-scrolling: touch;
-                }
-
-                .work-item,
-                .work-item.selected {
-                    flex-shrink: 0;
-                    align-items: center;
-                    padding: 14px 0;
-                    margin: 0;
-                    font-size: 15px;
-                    background-color: transparent;
-                }
-
-                .work-item > span:first-child {
-                    max-width: none;
-                    white-space: nowrap;
-                }
-
-                .work-item.selected {
-                    color: var(--accent-color);
-                    font-weight: 700;
-                    box-shadow: inset 0 -2px 0 var(--accent-color);
-                }
-
-                .preview-tag {
-                    display: none;
-                }
-
-                .content-scroll {
-                    flex-direction: column;
-                    height: auto;
-                    overflow-y: visible;
-                    padding: 18px var(--edge) 36px;
-                }
-
-                .work-detail {
-                    order: 1;
-                    width: 100%;
-                    margin-right: 0;
-                    margin-bottom: 44px;
-                }
-
-                .work-text {
-                    max-width: 100%;
-                }
-
-                .highlight-column {
-                    order: 2;
-                    width: 100%;
-                    padding-top: 24px;
-                    border-top: 1px solid var(--border-color);
-                }
-
-                .highlight-grid {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 16px;
-                }
-
-                .detail-stage {
-                    margin-left: 0;
-                    max-width: 100%;
-                }
-
-                footer {
-                    position: static;
-                    padding: 14px var(--edge);
-                    pointer-events: auto;
+                .panel-num {
+                    font-size: clamp(92px, 26vw, 150px);
                 }
             }
         </style>
     </head>
     <body>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="work.html" class="current">Work</a>
+            <a href="index.html" class="current">Home</a>
+            <a href="work.html">Work</a>
             <a href="people.html">People</a>
             <a href="about.html">About</a>
         </nav>
 
-        <main class="work-layout">
-            <!-- 1단: 좌측 리스트 -->
-            <ul class="work-list" id="workList"></ul>
-
-            <!-- 2~3단 통합 스크롤: 상세(좌) + 하이라이트 1열(우측 끝) -->
-            <div class="content-scroll">
-                <section class="work-detail">
-                    <div class="detail-stage" id="detailStage">
-                        <a id="heroLink" class="hero-link" href="#" target="_blank" rel="noopener noreferrer" title="YouTube에서 영상 보기">
-                            <span class="hero-hint">클릭 시 해당 영상 링크로 이동합니다.</span>
-                            <img id="heroImg" src="만두아저씨배경4.png" alt="작업 대표 이미지">
-                        </a>
-
-                        <div class="work-meta">
-                            <div class="work-text">
-                                <h1 class="work-title" id="workTitle"></h1>
-                                <p class="work-desc" id="workDesc"></p>
-                                <div class="work-author">
-                                    <p id="workAuthorMeta"></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <aside class="highlight-column" id="highlightColumn">
-                    <div class="highlight-grid" id="highlightGrid"></div>
-                </aside>
-            </div>
+        <main class="split-hero" aria-label="학기 선택">
+            <button type="button" class="split-panel sem1" data-semester="1">
+                <span class="panel-label">Industrial</span>
+                <span class="panel-num">1</span>
+            </button>
+            <button type="button" class="split-panel sem2" data-semester="2">
+                <span class="panel-label">Design</span>
+                <span class="panel-num">2</span>
+            </button>
         </main>
+
+        <section class="drop-stage" id="dropStage" aria-label="작품 드롭 스테이지">
+            <div class="stage-hint-bar">
+                <p class="stage-hint" id="stageHint"></p>
+            </div>
+            <div id="physicsLayer"></div>
+        </section>
 
         <footer>
             <p>© 2025 서울여자대학교 산업디자인학과. 모든 권리 보유.</p>
         </footer>
 
         <script>
-            const DEFAULT_IMG = "만두아저씨배경4.png";
+            const SEM2_WORKS = [
+                "Charlie and the Chocolate Factory",
+                "sprats",
+                "전위",
+                "BECOMING",
+                "The last leaf",
+                "SKIP A TURN!",
+                "ROOM",
+                "모두의 소원에서부터 하나의 염원으로",
+                "길을 잃을 자유",
+                "끝나지 않는 여름",
+                "사고의 정지",
+                "시차",
+                "감정 자판기",
+                "불안, 실타래",
+                "세이브 포인트",
+                "소금의 여정",
+                "HAND SIGN",
+                "SHAPE OF EMOTIONS",
+                "ELEMENTAL"
+            ].sort((a, b) => a.localeCompare(b, "ko"));
 
-            function extractYouTubeId(url) {
-                if (!url) return null;
-                try {
-                    const parsed = new URL(url);
-                    if (parsed.hostname.includes("youtu.be")) {
-                        return parsed.pathname.split("/").filter(Boolean)[0] || null;
-                    }
-                    if (parsed.hostname.includes("youtube.com")) {
-                        if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
-                        const parts = parsed.pathname.split("/").filter(Boolean);
-                        if (parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") {
-                            return parts[1] || null;
-                        }
-                    }
-                } catch (_) {
-                    return null;
-                }
-                return null;
-            }
+            const SEM1_PLACEHOLDERS = Array.from({ length: 12 }, (_, i) => `1학기 #${i + 1}`);
 
-            function getYouTubeThumbCandidates(url) {
-                const id = extractYouTubeId(url);
-                if (!id) return [DEFAULT_IMG];
-                return [
-                    `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
-                    `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
-                    DEFAULT_IMG
-                ];
-            }
+            const dropStageEl = document.getElementById("dropStage");
+            const physicsLayerEl = document.getElementById("physicsLayer");
+            const stageHintEl = document.getElementById("stageHint");
 
-            function setImgWithFallback(imgEl, candidates) {
-                const list = [...candidates];
-                let idx = 0;
+            let bodies = [];
+            let rafId = null;
+            let spawnTimers = [];
+            let hintTimer = null;
 
-                imgEl.onerror = () => {
-                    idx += 1;
-                    if (idx < list.length) {
-                        imgEl.src = list[idx];
-                    } else {
-                        imgEl.onerror = null;
-                    }
-                };
-                imgEl.src = list[0];
-            }
-
-            function formatTitleWithEnSpan(title) {
-                return title.replace(
+            function formatLabelWithEnSpan(text) {
+                return text.replace(
                     /([A-Za-z0-9!?.,:;'"()\-–—&/]+(?:\s+[A-Za-z0-9!?.,:;'"()\-–—&/]+)*)/g,
                     '<span class="en">$1</span>'
                 );
             }
 
-            const works = [
-                {
-                    title: "Charlie and the Chocolate Factory",
-                    youtubeUrl: "https://youtu.be/5zgsiZ0sqbs?si=qGG7CfDXAEYwC_UP",
-                    desc: "아련 옅구름 이플 포도 곰다시 이플 늘품 곰다시 옅구름 비나리 아리아 로운 여우별 소솜 도르레 포도 바나나 안녕 포도 바나나 별빛 미쁘다 로운 감사합니다 감사합니다 사과 미쁘다 사과 산들림 나래 가온해 책방 별빛 여우비 포도 가온누리 감사합니다 포도 포도 미쁘다 안녕 컴퓨터 사과 도서관 곰다시 가온누리 늘품 컴퓨터 별빛 함초롱하다.",
-                    author: "박시현",
-                    email: "시각디자인전공",
-                    highlights: ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg"]
-                },
-                {
-                    title: "sprats",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "약육강식과 인간이 통제할 수 없는 힘, 그리고 죽음에 대한 이야기입니다.",
-                    author: "게렐에르데네네물링",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "전위",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "전위는 신스팝의 청각적 리듬이 시각적 좌표로 옮겨가는 감각의 이동이자, 2D 평면 그리드가 3D 원근을 거쳐 하얀 여백으로 해체되는 시점과 상태의 전환을 의미한다. 〈Bizarre Love Triangle〉의 차갑고도 역동적인 신스팝 사운드를 검은 좌표계 위의 빛과 파형으로 번역했다. 규칙적인 격자 위에서 점멸하는 원색의 셀들과 격자를 가로지르는 초록빛 파동은 2차원의 평면을 입체적인 감각의 공간으로 확장한다. 구축에서 해체로 이어지는 35초간의 시각적 변주를 통해, 귀로 듣는 음악이 눈으로 경험되는 공감각의 순간을 표현한다.",
-                    author: "김하림",
-                    email: "언론영상학부",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "BECOMING",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "작은 빛에서 시작된 가능성. 서로 만나 하나의 빛으로 피어나고, 또 다른 빛으로 이어진다.",
-                    author: "띠리윈딴",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "The last leaf",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "마지막 붉은 잎이 작은 씨앗을 덮어 추운 겨울로부터 보호하고, 봄이 되자 새로운 생명이 피어난다. 계절의 변화와 잎의 여정을 통해 희생과 희망, 끝이 아닌 새로운 시작의 의미를 표현한 애니메이션이다.",
-                    author: "셀렝그",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "SKIP A TURN!",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "우리는 일상 속 끊임없는 자극에 반응하며 점차 자신에게 집중하는 시간을 잃어간다. 이러한 현대인의 모습을 보드게임의 규칙과 캐릭터의 움직임을 통해 시각화하였다. 한 턴을 쉬어가는 행위를 통해 모든 자극에 반응하기 보다 자신만의 속도로 나아가는 삶을 제안한다.",
-                    author: "신비",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "ROOM",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "마음과 방은 연결되는 하나의 공간이다. 마음은 공간에 흔적을 남기고, 공간은 그 마음을 보여준다.",
-                    author: "이지호",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "모두의 소원에서부터 하나의 염원으로",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "전통 무속 종이 공예 '설위설경'의 제작 과정에서 착안하였다. 개인의 작은 소원들이 하나의 염원으로 이어져, 공동체의 변화를 이끄는 힘이 될 수 있다는 메시지를 전달하고자 한다.",
-                    author: "이채현",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "길을 잃을 자유",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "꿈속에서는 어디로 가야 할지 몰라도, 길을 잃어도 괜찮습니다. 그 방황이 곧 자유이기 때문입니다. 현실의 선명함에서 벗어나, 길을 잃을 자유에 대한 작은 위로를 전합니다.",
-                    author: "장서은",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "끝나지 않는 여름",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "블루 크림소다 속에서 설렘이 피어오르다 흘러가는 시간 속에 녹아내리고, 놓치고 싶지 않은 여름의 찰나를 멈춰 세우며 다시 돌아오는 순환으로 끝나지 않는 여름방학을 담은 이야기",
-                    author: "채부연",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "사고의 정지",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "과도한 AI 사용으로 인해 주체성을 상실하는 인간의 모습이다. 디지털적 배경과 점점 형태가 망가지는 뇌 이미지로 주제를 나타내고자 하였다.",
-                    author: "김시윤",
-                    email: "디지털미디어학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "시차",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "반복되는 일상 속에서 제자리를 맴도는 듯한 종이비행기. 타인과의 비교와 시간 속에서 불안을 느끼지만, 시선이 바뀌는 순간 반복된 궤적은 상승하는 나선으로 드러난다. 보이지 않던 노력의 축적과 성장의 의미를 발견하며, 같은 걸음도 다른 시선으로 바라볼 수 있음을 전한다.",
-                    author: "김예빈",
-                    email: "데이터사이언스학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "감정 자판기",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "특정 감정을 느끼고 싶은 사람들을 위해 감정이 담긴 음료를 파는 자판기의 스토리다. 이모지들로 음료의 담긴 감정을 표현했다.",
-                    author: "김하늘",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "불안, 실타래",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "불안은 엉킨 실타래와 닮아 있다. 조급하게 잡아당기고 끊어내려 할수록 생각은 더욱 복잡해진다. 대학생의 일상적인 고민이 쌓이고 얽히는 모습을 통해 불안을 시각화하고, 한 가닥씩 풀어 해야 할 일로 정리하는 과정을 통해 인내심을 가지고 하나씩 마주하는 태도의 중요성을 전달한다.",
-                    author: "남윤서",
-                    email: "공예전공",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "세이브 포인트",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "편안함이 나의 성장을 가로막고 있지 않은지 돌아볼 수 있기를 바라며 기획함.",
-                    author: "박주하",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "소금의 여정",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "우리 앞에는 구름과 바람 같은 많은 시련과 고난이 찾아오겠지만, 그 과정을 묵묵히 이겨낸다면 소금산과 같이 우리는 이전보다 훨씬 단단해지고, 결코 쉽게 무너지지 않으며, 마침내 스스로 빛을 내는 존재로 거듭날 수 있다라는걸 표현하였다.",
-                    author: "박해밀",
-                    email: "산업디자인학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "HAND SIGN",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "손은 언어이자 감정이며, 하나의 신호가 된다. 서로 다른 의미를 가진 손짓들이 음악 리듬 안에서 연결되며, 손 자체가 하나의 언어이자 리듬 이미지로 확장된다.",
-                    author: "배나윤",
-                    email: "공예전공",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "SHAPE OF EMOTIONS",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "사람들의 감정을 5가지 캐릭터로 만들고 각 다른 움직임을, 행동으로 표현합니다.",
-                    author: "수크바톨오윤빌렉",
-                    email: "패션산업학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
-                },
-                {
-                    title: "ELEMENTAL",
-                    youtubeUrl: "https://www.youtube.com/",
-                    desc: "불과 물의 서로 다른 성질과 균형을 표현한 애니메이션입니다. 서로 다르지만 서로가 필요한 존재라는 메시지를 담았습니다.",
-                    author: "에르엠바타르 보양후",
-                    email: "패션산업학과",
-                    highlights: [DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG, DEFAULT_IMG]
+            function getRotatedBounds(body, inset = 1.0) {
+                const rad = (body.angle * Math.PI) / 180;
+                const cos = Math.abs(Math.cos(rad));
+                const sin = Math.abs(Math.sin(rad));
+                const bw = (body.w * cos + body.h * sin) * inset;
+                const bh = (body.w * sin + body.h * cos) * inset;
+                const cx = body.x + body.w * 0.5;
+                const cy = body.y + body.h * 0.5;
+                return {
+                    left: cx - bw * 0.5,
+                    right: cx + bw * 0.5,
+                    top: cy - bh * 0.5,
+                    bottom: cy + bh * 0.5,
+                    bw,
+                    bh
+                };
+            }
+
+            function resetStageHint() {
+                if (hintTimer !== null) {
+                    clearTimeout(hintTimer);
+                    hintTimer = null;
                 }
-            ]
-                .filter((w) => w.title && w.title.trim().length > 0)
-                .sort((a, b) => a.title.localeCompare(b.title, "ko"));
-
-            const workListEl = document.getElementById("workList");
-            const highlightColumnEl = document.getElementById("highlightColumn");
-            const highlightGridEl = document.getElementById("highlightGrid");
-            const detailStageEl = document.getElementById("detailStage");
-            const heroLinkEl = document.getElementById("heroLink");
-            const heroImgEl = document.getElementById("heroImg");
-            const workTitleEl = document.getElementById("workTitle");
-            const workDescEl = document.getElementById("workDesc");
-            const workAuthorMetaEl = document.getElementById("workAuthorMeta");
-
-            let selectedIndex = 0;
-            let previewIndex = null;
-
-            function renderHighlights(item) {
-                highlightGridEl.innerHTML = "";
-                item.highlights.forEach((src, i) => {
-                    const img = document.createElement("img");
-                    img.src = src;
-                    img.alt = `${item.title} 하이라이트 ${i + 1}`;
-                    highlightGridEl.appendChild(img);
-                });
+                stageHintEl.textContent = "";
+                stageHintEl.style.opacity = "0";
             }
 
-            function applyContent(item) {
-                heroLinkEl.href = item.youtubeUrl;
-                setImgWithFallback(
-                    heroImgEl,
-                    item.thumbnail ? [item.thumbnail, DEFAULT_IMG] : getYouTubeThumbCandidates(item.youtubeUrl)
-                );
-                heroImgEl.alt = item.title;
-                workTitleEl.innerHTML = formatTitleWithEnSpan(item.title);
-                workDescEl.textContent = item.desc;
-                workAuthorMetaEl.textContent = `${item.author} | ${item.email}`;
-                renderHighlights(item);
-            }
+            function typeStageHint(text, speed = 65) {
+                resetStageHint();
+                stageHintEl.style.opacity = "1";
+                let i = 0;
 
-            function syncListClasses() {
-                workListEl.querySelectorAll(".work-item").forEach((el, idx) => {
-                    el.classList.toggle("selected", idx === selectedIndex);
-                    el.classList.toggle("previewing", previewIndex === idx);
-                });
-            }
-
-            function commitSelection(index) {
-                selectedIndex = index;
-                previewIndex = null;
-                syncListClasses();
-                detailStageEl.classList.remove("is-preview");
-                highlightColumnEl.classList.remove("is-preview");
-                applyContent(works[selectedIndex]);
-            }
-
-            function setPreview(index) {
-                if (index === selectedIndex) {
-                    clearPreview();
-                    return;
+                function tick() {
+                    i++;
+                    stageHintEl.textContent = text.slice(0, i);
+                    if (i < text.length) {
+                        hintTimer = setTimeout(tick, speed);
+                    } else {
+                        hintTimer = null;
+                    }
                 }
-                previewIndex = index;
-                syncListClasses();
-                detailStageEl.classList.add("is-preview");
-                highlightColumnEl.classList.add("is-preview");
-                applyContent(works[index]);
+
+                hintTimer = setTimeout(tick, speed);
             }
 
-            function clearPreview() {
-                if (previewIndex === null) return;
-                previewIndex = null;
-                syncListClasses();
-                detailStageEl.classList.remove("is-preview");
-                highlightColumnEl.classList.remove("is-preview");
-                applyContent(works[selectedIndex]);
+            function stopPhysics() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                spawnTimers.forEach((id) => clearTimeout(id));
+                spawnTimers = [];
+                resetStageHint();
+                bodies = [];
+                physicsLayerEl.innerHTML = "";
+                physicsLayerEl.style.height = "100%";
+                document.body.classList.remove("sem1", "sem2");
             }
 
-            works.forEach((work, index) => {
-                const li = document.createElement("li");
-                li.className = "work-item";
+            function getViewportSpeedScale(stageW) {
+                if (stageW <= 700) return 0.48;
+                if (stageW <= 1536) return 0.55;
+                const t = Math.min(1, (stageW - 1536) / 384);
+                return 0.55 + t * 0.45;
+            }
 
-                const label = document.createElement("span");
-                label.innerHTML = formatTitleWithEnSpan(work.title);
+            function startSemesterDrop(semester) {
+                stopPhysics();
+                document.body.classList.add("is-dropping", semester === 1 ? "sem1" : "sem2");
 
-                const tag = document.createElement("span");
-                tag.className = "preview-tag";
-                tag.textContent = "PREVIEW";
+                const stageW = dropStageEl.clientWidth || window.innerWidth;
+                const speedScale = getViewportSpeedScale(stageW);
+                const hintBarH = document.querySelector(".stage-hint-bar")?.offsetHeight || 64;
+                const viewportH = Math.max(240, (dropStageEl.clientHeight || (window.innerHeight - 90)) - hintBarH);
+                const labels = semester === 1 ? SEM1_PLACEHOLDERS : SEM2_WORKS;
+                const isSem2 = semester === 2;
+                const paddingX = Math.min(24, stageW * 0.03);
+                const gap = 0;
 
-                li.append(label, tag);
+                let estimatedArea = 0;
 
-                li.addEventListener("mouseenter", () => setPreview(index));
-                li.addEventListener("click", () => commitSelection(index));
+                labels.forEach((label, idx) => {
+                    const el = isSem2 ? document.createElement("a") : document.createElement("div");
+                    el.className = `physics-box ${isSem2 ? "sem2" : "sem1"}`;
+                    el.innerHTML = formatLabelWithEnSpan(label);
 
-                workListEl.appendChild(li);
+                    if (isSem2) {
+                        el.href = `work.html?work=${encodeURIComponent(label)}`;
+                    }
+
+                    physicsLayerEl.appendChild(el);
+                    const rect = el.getBoundingClientRect();
+                    const w = rect.width || 160;
+                    const h = rect.height || 36;
+                    const angle = (Math.random() * 12 - 6);
+                    const rad = (angle * Math.PI) / 180;
+                    const bw = w * Math.abs(Math.cos(rad)) + h * Math.abs(Math.sin(rad));
+                    const bh = w * Math.abs(Math.sin(rad)) + h * Math.abs(Math.cos(rad));
+                    estimatedArea += bw * bh;
+
+                    const minX = paddingX + (bw - w) * 0.5;
+                    const maxX = Math.max(minX, stageW - paddingX - w - (bw - w) * 0.5);
+                    const x = minX + Math.random() * (maxX - minX);
+                    const startY = -bh - 36 - (idx % 3) * 32;
+
+                    const body = {
+                        el,
+                        x,
+                        y: startY,
+                        vx: (Math.random() - 0.5) * 2.2 * speedScale,
+                        vy: (1.4 + Math.random() * 1.2) * speedScale,
+                        angle,
+                        vAngle: 0,
+                        w,
+                        h,
+                        active: false,
+                        settled: false,
+                        restFrames: 0
+                    };
+                    bodies.push(body);
+
+                    el.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, 0) rotate(${body.angle.toFixed(2)}deg)`;
+
+                    const timer = setTimeout(() => {
+                        body.active = true;
+                        body.el.style.opacity = "1";
+                        const i = spawnTimers.indexOf(timer);
+                        if (i !== -1) spawnTimers.splice(i, 1);
+                    }, idx * 85);
+                    spawnTimers.push(timer);
+                });
+
+                const hintDelay = labels.length * 85 + 500;
+                const hintStartTimer = setTimeout(() => {
+                    typeStageHint("상자를 클릭해보세요.");
+                }, hintDelay);
+                spawnTimers.push(hintStartTimer);
+
+                const usableW = Math.max(240, stageW - paddingX * 2);
+                const layerHeight = Math.max(viewportH + 160, (estimatedArea / usableW) * 1.45 + 260);
+                physicsLayerEl.style.height = `${layerHeight}px`;
+
+                const gravity = 0.65 * speedScale * speedScale;
+                const maxSpeed = 22 * speedScale;
+                const bounce = 0.16;
+                const frictionX = 0.94;
+                const bounceThreshold = 3.2 * speedScale;
+                const footerKeepout = 0;
+                const floorY = layerHeight - footerKeepout;
+                let settledFrames = 0;
+                let initialScrollDone = false;
+                let lastTime = null;
+
+                function step(now) {
+                    if (!initialScrollDone) {
+                        dropStageEl.scrollTop = Math.max(0, physicsLayerEl.offsetHeight - viewportH);
+                        initialScrollDone = true;
+                    }
+
+                    if (lastTime === null) lastTime = now;
+                    const dt = Math.min((now - lastTime) / 1000, 0.05) * 60;
+                    lastTime = now;
+
+                    let anyMoving = false;
+                    let activeCount = 0;
+
+                    for (let i = 0; i < bodies.length; i++) {
+                        const b = bodies[i];
+                        if (!b.active) continue;
+                        activeCount++;
+                        if (b.settled) continue;
+
+                        anyMoving = true;
+                        b.vy = Math.min(maxSpeed, b.vy + gravity * dt);
+                        b.vx *= Math.pow(frictionX, dt);
+                        b.vAngle = 0;
+
+                        b.x += b.vx * dt;
+                        b.y += b.vy * dt;
+
+                        const bounds = getRotatedBounds(b);
+                        if (bounds.left < paddingX) {
+                            b.x += paddingX - bounds.left;
+                            b.vx = Math.abs(b.vx) * 0.35;
+                        }
+                        if (bounds.right > stageW - paddingX) {
+                            b.x -= bounds.right - (stageW - paddingX);
+                            b.vx = -Math.abs(b.vx) * 0.35;
+                        }
+                        if (bounds.bottom > floorY) {
+                            b.y -= bounds.bottom - floorY;
+                            if (b.vy > bounceThreshold) {
+                                b.vy = -b.vy * bounce;
+                            } else {
+                                b.vy = 0;
+                            }
+                            b.vx *= 0.65;
+                        }
+                    }
+
+                    const allSpawned = bodies.length > 0 && activeCount === bodies.length;
+
+                    for (let iter = 0; iter < 6; iter++) {
+                        for (let i = 0; i < bodies.length; i++) {
+                            const a = bodies[i];
+                            if (!a.active) continue;
+
+                            for (let j = i + 1; j < bodies.length; j++) {
+                                const b = bodies[j];
+                                if (!b.active) continue;
+
+                                const ba = getRotatedBounds(a);
+                                const bb = getRotatedBounds(b);
+
+                                const overlapX = Math.min(ba.right + gap, bb.right + gap) - Math.max(ba.left, bb.left);
+                                const overlapY = Math.min(ba.bottom + gap, bb.bottom + gap) - Math.max(ba.top, bb.top);
+
+                                if (overlapX > 0 && overlapY > 0) {
+                                    const shareA = a.settled ? 0 : (b.settled ? 1 : 0.5);
+                                    const shareB = b.settled ? 0 : (a.settled ? 1 : 0.5);
+
+                                    if (overlapY < overlapX) {
+                                        if (ba.top < bb.top) {
+                                            a.y -= overlapY * shareA;
+                                            b.y += overlapY * shareB;
+                                            if (!a.settled) {
+                                                a.vy = a.vy > bounceThreshold ? -a.vy * bounce * 0.5 : 0;
+                                            }
+                                            if (!b.settled && b.vy < 0) b.vy = 0;
+                                        } else {
+                                            a.y += overlapY * shareA;
+                                            b.y -= overlapY * shareB;
+                                            if (!b.settled) {
+                                                b.vy = b.vy > bounceThreshold ? -b.vy * bounce * 0.5 : 0;
+                                            }
+                                            if (!a.settled && a.vy < 0) a.vy = 0;
+                                        }
+                                    } else {
+                                        if (ba.left < bb.left) {
+                                            a.x -= overlapX * shareA;
+                                            b.x += overlapX * shareB;
+                                        } else {
+                                            a.x += overlapX * shareA;
+                                            b.x -= overlapX * shareB;
+                                        }
+                                        if (!a.settled) a.vx *= 0.45;
+                                        if (!b.settled) b.vx *= 0.45;
+                                    }
+                                }
+                            }
+                        }
+
+                        for (let i = 0; i < bodies.length; i++) {
+                            const b = bodies[i];
+                            if (!b.active) continue;
+                            const bounds = getRotatedBounds(b);
+                            if (bounds.left < paddingX) b.x += paddingX - bounds.left;
+                            if (bounds.right > stageW - paddingX) b.x -= bounds.right - (stageW - paddingX);
+                            if (bounds.bottom > floorY) {
+                                b.y -= bounds.bottom - floorY;
+                                if (b.vy > 0) b.vy = 0;
+                            }
+                        }
+                    }
+
+                    let settledCount = 0;
+                    for (let i = 0; i < bodies.length; i++) {
+                        const b = bodies[i];
+                        if (!b.active) continue;
+
+                        if (!b.settled) {
+                            const speed = Math.hypot(b.vx, b.vy);
+                            if (speed < 0.55 * speedScale && b.y >= -10) {
+                                b.restFrames++;
+                                if (b.restFrames >= 10) {
+                                    b.vx = 0;
+                                    b.vy = 0;
+                                    b.vAngle = 0;
+                                    b.settled = true;
+                                }
+                            } else {
+                                b.restFrames = 0;
+                            }
+                        }
+
+                        if (b.settled) settledCount++;
+                        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(2)}deg)`;
+                    }
+
+                    if (allSpawned && settledCount === bodies.length && !anyMoving) {
+                        settledFrames++;
+                        if (settledFrames > 8) {
+                            rafId = null;
+                            return;
+                        }
+                    } else {
+                        settledFrames = 0;
+                    }
+
+                    rafId = requestAnimationFrame(step);
+                }
+
+                rafId = requestAnimationFrame(step);
+            }
+
+            document.querySelectorAll(".split-panel").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    startSemesterDrop(Number(btn.dataset.semester));
+                });
             });
-
-            workListEl.addEventListener("mouseleave", clearPreview);
-
-            if (works.length > 0) {
-                const params = new URLSearchParams(window.location.search);
-                const requestedTitle = params.get("work") || decodeURIComponent(window.location.hash.replace(/^#work=/, ""));
-                const matchedIndex = requestedTitle
-                    ? works.findIndex((w) => w.title === requestedTitle)
-                    : -1;
-                commitSelection(matchedIndex >= 0 ? matchedIndex : 0);
-            }
         </script>
     </body>
 </html>
