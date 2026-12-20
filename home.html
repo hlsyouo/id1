@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home | 기초모션그래픽디자인</title>
+        <meta name="description" content="서울여자대학교 산업디자인학과 '기초모션그래픽디자인' 수업의 작업물들을 담은 웹사이트입니다.">
+        <meta name="keywords" content="서울여자대학교, 산업디자인학과, 모션그래픽, 모션, 디자인">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            @font-face {
+                font-family: 'BrandFont';
+                src: local('Inter'), local('Inter Variable');
+                font-weight: 100 700;
+                font-style: normal;
+                unicode-range: U+0000-00FF, U+2000-206F, U+2070-218F, U+2C60-2C7F, U+A720-A7FF;
+            }
+
+            @font-face {
+                font-family: 'BrandFont';
+                src: local('Noto Sans KR'), local('NotoSansKR');
+                font-weight: 100 700;
+                font-style: normal;
+                unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F, U+A960-A97F, U+D7B0-D7FF;
+            }
+
+            :root {
+                --edge: 24px;
+                --nav-height: 48px;
+                --sky-bg: #4da9ff;
+                --red-bg: #f24133;
+                --stage-bg: #ffffff;
+                --ink: #ffffff;
+                --dark-ink: #141414;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'BrandFont', 'Inter', 'Noto Sans KR', sans-serif;
+                letter-spacing: -0.02em;
+                font-synthesis-weight: none;
+            }
+
+            html,
+            body {
+                height: 100%;
+                overflow: hidden;
+                background-color: var(--stage-bg);
+                color: var(--dark-ink);
+                -webkit-font-smoothing: antialiased;
+            }
+
+            /* 메인에서는 네비 숨김, 박스 페이지에서만 표시 */
+            nav {
+                display: none;
+            }
+
+            body.is-dropping nav {
+                position: relative;
+                z-index: 30;
+                height: var(--nav-height);
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                align-items: center;
+                justify-items: center;
+                gap: clamp(16px, 4vw, 72px);
+                padding: 0 var(--edge);
+                font-size: 15px;
+                font-weight: 500;
+                color: var(--dark-ink);
+                background-color: var(--stage-bg);
+            }
+
+            nav a {
+                color: inherit;
+                text-decoration: none;
+                padding: 4px 8px;
+            }
+
+            nav a:hover,
+            nav a.current {
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+            .split-hero {
+                position: fixed;
+                inset: 0;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                z-index: 10;
+            }
+
+            .split-panel {
+                position: relative;
+                border: none;
+                background: none;
+                color: var(--ink);
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 36px clamp(28px, 6vw, 84px) 52px;
+                text-align: left;
+            }
+
+            .split-panel.sem1 {
+                background-color: var(--sky-bg);
+            }
+
+            .split-panel.sem2 {
+                background-color: var(--red-bg);
+            }
+
+            .panel-label {
+                width: 100%;
+                text-align: center;
+                font-size: clamp(18px, 2vw, 28px);
+                font-weight: 700;
+                letter-spacing: -0.01em;
+            }
+
+            .panel-num {
+                margin: auto 0;
+                font-size: clamp(140px, 24vw, 340px);
+                font-weight: 400;
+                line-height: 0.85;
+                user-select: none;
+            }
+
+            .drop-stage {
+                position: fixed;
+                inset: var(--nav-height) 0 0;
+                z-index: 20;
+                display: none;
+                overflow-x: hidden;
+                overflow-y: auto;
+                background-color: var(--stage-bg);
+            }
+
+            .stage-hint {
+                display: none;
+            }
+
+            body.is-dropping .stage-hint {
+                display: block;
+                position: fixed;
+                top: calc(var(--nav-height) + 16px);
+                left: var(--edge);
+                z-index: 25;
+                text-align: left;
+                font-size: clamp(24px, 2.6vw, 38px);
+                font-weight: 700;
+                line-height: 1.08;
+                letter-spacing: -0.025em;
+                color: var(--red-bg);
+                white-space: nowrap;
+                pointer-events: none;
+                opacity: 0;
+            }
+
+            #physicsLayer {
+                position: relative;
+                width: 100%;
+                min-height: 100%;
+            }
+
+            body.is-dropping .split-hero {
+                display: none;
+            }
+
+            body.is-dropping .drop-stage {
+                display: block;
+            }
+
+            .physics-box {
+                position: absolute;
+                left: 0;
+                top: 0;
+                padding: 6px 13px;
+                color: #ffffff;
+                font-size: clamp(14px, 1.45vw, 19px);
+                font-weight: 600;
+                white-space: pre;
+                user-select: none;
+                will-change: transform;
+                border: 1px solid transparent;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transform-origin: center center;
+                opacity: 0;
+            }
+
+            .physics-box .en {
+                font-family: 'Inter', sans-serif;
+                font-weight: 400;
+            }
+
+            .physics-box.sem1 {
+                background-color: var(--sky-bg);
+                cursor: default;
+            }
+
+            .physics-box.sem2 {
+                background-color: var(--red-bg);
+                cursor: pointer;
+            }
+
+            .physics-box.sem2:hover {
+                background-color: #ffffff;
+                color: var(--red-bg);
+                border-color: var(--red-bg);
+                box-shadow: inset 0 0 0 0.5px var(--red-bg);
+            }
+
+            footer {
+                position: fixed;
+                z-index: 30;
+                bottom: 14px;
+                left: var(--edge);
+                right: var(--edge);
+                text-align: right;
+                font-size: 11px;
+                color: var(--ink);
+                pointer-events: none;
+            }
+
+            body.is-dropping footer {
+                color: var(--dark-ink);
+            }
+
+            .drop-stage::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .drop-stage::-webkit-scrollbar-thumb {
+                background: #cccccc;
+            }
+
+            @media (max-width: 700px) {
+                .split-hero {
+                    grid-template-columns: 1fr;
+                    grid-template-rows: 1fr 1fr;
+                }
+
+                .split-panel {
+                    padding: 24px 28px 44px;
+                }
+
+                .panel-num {
+                    font-size: clamp(92px, 26vw, 150px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="home.html" class="current">Home</a>
+            <a href="work.html">Work</a>
+            <a href="people.html">People</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <main class="split-hero" aria-label="학기 선택">
+            <button type="button" class="split-panel sem1" data-semester="1">
+                <span class="panel-label">Industrial</span>
+                <span class="panel-num">1</span>
+            </button>
+            <button type="button" class="split-panel sem2" data-semester="2">
+                <span class="panel-label">Design</span>
+                <span class="panel-num">2</span>
+            </button>
+        </main>
+
+        <section class="drop-stage" id="dropStage" aria-label="작품 드롭 스테이지">
+            <p class="stage-hint" id="stageHint"></p>
+            <div id="physicsLayer"></div>
+        </section>
+
+        <footer>
+            <p>© 2025 서울여자대학교 산업디자인학과. 모든 권리 보유.</p>
+        </footer>
+
+        <script>
+            const SEM2_WORKS = [
+                "Charlie and the Chocolate Factory",
+                "sprats",
+                "전위",
+                "BECOMING",
+                "The last leaf",
+                "SKIP A TURN!",
+                "ROOM",
+                "모두의 소원에서부터 하나의 염원으로",
+                "길을 잃을 자유",
+                "끝나지 않는 여름",
+                "사고의 정지",
+                "시차",
+                "감정 자판기",
+                "불안, 실타래",
+                "세이브 포인트",
+                "소금의 여정",
+                "HAND SIGN",
+                "SHAPE OF EMOTIONS",
+                "ELEMENTAL"
+            ].sort((a, b) => a.localeCompare(b, "ko"));
+
+            const SEM1_PLACEHOLDERS = Array.from({ length: 12 }, (_, i) => `1학기 #${i + 1}`);
+
+            const dropStageEl = document.getElementById("dropStage");
+            const physicsLayerEl = document.getElementById("physicsLayer");
+            const stageHintEl = document.getElementById("stageHint");
+
+            let bodies = [];
+            let rafId = null;
+            let spawnTimers = [];
+            let hintTimer = null;
+
+            function formatLabelWithEnSpan(text) {
+                return text.replace(
+                    /([A-Za-z0-9!?.,:;'"()\-–—&/]+(?:\s+[A-Za-z0-9!?.,:;'"()\-–—&/]+)*)/g,
+                    '<span class="en">$1</span>'
+                );
+            }
+
+            function getRotatedBounds(body, inset = 1.0) {
+                const rad = (body.angle * Math.PI) / 180;
+                const cos = Math.abs(Math.cos(rad));
+                const sin = Math.abs(Math.sin(rad));
+                const bw = (body.w * cos + body.h * sin) * inset;
+                const bh = (body.w * sin + body.h * cos) * inset;
+                const cx = body.x + body.w * 0.5;
+                const cy = body.y + body.h * 0.5;
+                return {
+                    left: cx - bw * 0.5,
+                    right: cx + bw * 0.5,
+                    top: cy - bh * 0.5,
+                    bottom: cy + bh * 0.5,
+                    bw,
+                    bh
+                };
+            }
+
+            function resetStageHint() {
+                if (hintTimer !== null) {
+                    clearTimeout(hintTimer);
+                    hintTimer = null;
+                }
+                stageHintEl.textContent = "";
+                stageHintEl.style.opacity = "0";
+            }
+
+            function typeStageHint(text, speed = 65) {
+                resetStageHint();
+                stageHintEl.style.opacity = "1";
+                let i = 0;
+
+                function tick() {
+                    i++;
+                    stageHintEl.textContent = text.slice(0, i);
+                    if (i < text.length) {
+                        hintTimer = setTimeout(tick, speed);
+                    } else {
+                        hintTimer = null;
+                    }
+                }
+
+                hintTimer = setTimeout(tick, speed);
+            }
+
+            function stopPhysics() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                spawnTimers.forEach((id) => clearTimeout(id));
+                spawnTimers = [];
+                resetStageHint();
+                bodies = [];
+                physicsLayerEl.innerHTML = "";
+                physicsLayerEl.style.height = "100%";
+            }
+
+            function startSemesterDrop(semester) {
+                stopPhysics();
+                document.body.classList.add("is-dropping");
+
+                const stageW = dropStageEl.clientWidth || window.innerWidth;
+                const viewportH = dropStageEl.clientHeight || (window.innerHeight - 48);
+                const labels = semester === 1 ? SEM1_PLACEHOLDERS : SEM2_WORKS;
+                const isSem2 = semester === 2;
+                const paddingX = Math.min(24, stageW * 0.03);
+                const gap = 0;
+
+                let estimatedArea = 0;
+
+                labels.forEach((label, idx) => {
+                    const el = isSem2 ? document.createElement("a") : document.createElement("div");
+                    el.className = `physics-box ${isSem2 ? "sem2" : "sem1"}`;
+                    el.innerHTML = formatLabelWithEnSpan(label);
+
+                    if (isSem2) {
+                        el.href = `work.html?work=${encodeURIComponent(label)}`;
+                    }
+
+                    physicsLayerEl.appendChild(el);
+                    const rect = el.getBoundingClientRect();
+                    const w = rect.width || 160;
+                    const h = rect.height || 36;
+                    const angle = (Math.random() * 12 - 6);
+                    const rad = (angle * Math.PI) / 180;
+                    const bw = w * Math.abs(Math.cos(rad)) + h * Math.abs(Math.sin(rad));
+                    const bh = w * Math.abs(Math.sin(rad)) + h * Math.abs(Math.cos(rad));
+                    estimatedArea += bw * bh;
+
+                    const minX = paddingX + (bw - w) * 0.5;
+                    const maxX = Math.max(minX, stageW - paddingX - w - (bw - w) * 0.5);
+                    const x = minX + Math.random() * (maxX - minX);
+                    const startY = -bh - 30 - (idx % 3) * 28;
+
+                    const body = {
+                        el,
+                        x,
+                        y: startY,
+                        vx: (Math.random() - 0.5) * 2.2,
+                        vy: 0.6 + Math.random() * 0.8,
+                        angle,
+                        vAngle: (Math.random() - 0.5) * 0.8,
+                        w,
+                        h,
+                        active: false,
+                        settled: false
+                    };
+                    bodies.push(body);
+
+                    el.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, 0) rotate(${body.angle.toFixed(2)}deg)`;
+
+                    const timer = setTimeout(() => {
+                        body.active = true;
+                        body.el.style.opacity = "1";
+                        const i = spawnTimers.indexOf(timer);
+                        if (i !== -1) spawnTimers.splice(i, 1);
+                    }, idx * 95);
+                    spawnTimers.push(timer);
+                });
+
+                const hintDelay = labels.length * 95 + 500;
+                const hintStartTimer = setTimeout(() => {
+                    typeStageHint("상자를 클릭해보세요.");
+                }, hintDelay);
+                spawnTimers.push(hintStartTimer);
+
+                const usableW = Math.max(240, stageW - paddingX * 2);
+                const layerHeight = Math.max(viewportH, (estimatedArea / usableW) * 1.18 + 120);
+                physicsLayerEl.style.height = `${layerHeight}px`;
+                dropStageEl.scrollTop = Math.max(0, layerHeight - viewportH);
+
+                const gravity = 0.42;
+                const maxSpeed = 16;
+                const bounce = 0.28;
+                const frictionX = 0.91;
+                const frictionAngle = 0.88;
+                let settledFrames = 0;
+
+                function step() {
+                    const floorY = layerHeight - 48;
+                    let anyMoving = false;
+
+                    for (let i = 0; i < bodies.length; i++) {
+                        const b = bodies[i];
+                        if (!b.active || b.settled) continue;
+
+                        anyMoving = true;
+                        b.vy = Math.min(maxSpeed, b.vy + gravity);
+                        b.vx *= frictionX;
+                        b.vAngle *= frictionAngle;
+
+                        b.x += b.vx;
+                        b.y += b.vy;
+                        b.angle += b.vAngle;
+
+                        const bounds = getRotatedBounds(b);
+                        if (bounds.left < paddingX) {
+                            b.x += paddingX - bounds.left;
+                            b.vx = Math.abs(b.vx) * bounce;
+                        }
+                        if (bounds.right > stageW - paddingX) {
+                            b.x -= bounds.right - (stageW - paddingX);
+                            b.vx = -Math.abs(b.vx) * bounce;
+                        }
+                        if (bounds.bottom > floorY) {
+                            b.y -= bounds.bottom - floorY;
+                            b.vy = Math.abs(b.vy) > 1.2 ? -Math.abs(b.vy) * bounce : 0;
+                            b.vx *= 0.75;
+                            b.vAngle *= 0.7;
+                        }
+                    }
+
+                    // 겹침 방지 반복 해결 (회전 박스 기준 무겹침)
+                    for (let iter = 0; iter < 6; iter++) {
+                        for (let i = 0; i < bodies.length; i++) {
+                            const a = bodies[i];
+                            if (!a.active) continue;
+
+                            for (let j = i + 1; j < bodies.length; j++) {
+                                const b = bodies[j];
+                                if (!b.active) continue;
+
+                                const ba = getRotatedBounds(a);
+                                const bb = getRotatedBounds(b);
+
+                                const overlapX = Math.min(ba.right + gap, bb.right + gap) - Math.max(ba.left, bb.left);
+                                const overlapY = Math.min(ba.bottom + gap, bb.bottom + gap) - Math.max(ba.top, bb.top);
+
+                                if (overlapX > 0 && overlapY > 0) {
+                                    const shareA = a.settled ? 0 : (b.settled ? 1 : 0.5);
+                                    const shareB = b.settled ? 0 : (a.settled ? 1 : 0.5);
+
+                                    if (overlapY < overlapX) {
+                                        if (ba.top < bb.top) {
+                                            a.y -= overlapY * shareA;
+                                            b.y += overlapY * shareB;
+                                            if (!a.settled && a.vy > 0) a.vy = -a.vy * bounce * 0.5;
+                                            if (!b.settled && b.vy < 0) b.vy = 0;
+                                        } else {
+                                            a.y += overlapY * shareA;
+                                            b.y -= overlapY * shareB;
+                                            if (!a.settled && a.vy < 0) a.vy = 0;
+                                            if (!b.settled && b.vy > 0) b.vy = -b.vy * bounce * 0.5;
+                                        }
+                                    } else {
+                                        if (ba.left < bb.left) {
+                                            a.x -= overlapX * shareA;
+                                            b.x += overlapX * shareB;
+                                        } else {
+                                            a.x += overlapX * shareA;
+                                            b.x -= overlapX * shareB;
+                                        }
+                                        a.vx *= 0.6;
+                                        b.vx *= 0.6;
+                                    }
+                                    a.vAngle *= 0.7;
+                                    b.vAngle *= 0.7;
+                                }
+                            }
+                        }
+
+                        // 충돌 분리 후 벽/바닥 재고정
+                        for (let i = 0; i < bodies.length; i++) {
+                            const b = bodies[i];
+                            if (!b.active) continue;
+                            const bounds = getRotatedBounds(b);
+                            if (bounds.left < paddingX) b.x += paddingX - bounds.left;
+                            if (bounds.right > stageW - paddingX) b.x -= bounds.right - (stageW - paddingX);
+                            if (bounds.bottom > floorY) {
+                                b.y -= bounds.bottom - floorY;
+                                if (b.vy > 0) b.vy = 0;
+                            }
+                        }
+                    }
+
+                    let activeCount = 0;
+                    let settledCount = 0;
+                    for (let i = 0; i < bodies.length; i++) {
+                        const b = bodies[i];
+                        if (!b.active) continue;
+                        activeCount++;
+
+                        const speed = Math.hypot(b.vx, b.vy) + Math.abs(b.vAngle);
+                        if (speed < 0.12 && b.y >= -10) {
+                            b.vx = 0;
+                            b.vy = 0;
+                            b.vAngle = 0;
+                            b.settled = true;
+                            settledCount++;
+                        }
+                        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(2)}deg)`;
+                    }
+
+                    const allSpawned = bodies.length > 0 && activeCount === bodies.length;
+                    if (allSpawned && settledCount === bodies.length && !anyMoving) {
+                        settledFrames++;
+                        if (settledFrames > 10) {
+                            rafId = null;
+                            return;
+                        }
+                    } else {
+                        settledFrames = 0;
+                    }
+
+                    rafId = requestAnimationFrame(step);
+                }
+
+                rafId = requestAnimationFrame(step);
+            }
+
+            document.querySelectorAll(".split-panel").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    startSemesterDrop(Number(btn.dataset.semester));
+                });
+            });
+        </script>
+    </body>
+</html>
