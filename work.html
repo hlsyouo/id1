@@ -54,7 +54,6 @@
                 -webkit-font-smoothing: antialiased;
             }
 
-            /* 메인에서는 네비 숨김, 박스 페이지에서만 표시 */
             nav {
                 display: none;
             }
@@ -170,6 +169,7 @@
                 color: var(--red-bg);
                 white-space: nowrap;
                 opacity: 0;
+                text-shadow: 0 0 12px #ffffff, 0 0 24px #ffffff;
             }
 
             body.is-dropping.sem1 .stage-hint {
@@ -348,6 +348,7 @@
             let rafId = null;
             let spawnTimers = [];
             let hintTimer = null;
+            let hintToken = 0;
 
             function formatLabelWithEnSpan(text) {
                 return text.replace(
@@ -375,6 +376,7 @@
             }
 
             function resetStageHint() {
+                hintToken++;
                 if (hintTimer !== null) {
                     clearTimeout(hintTimer);
                     hintTimer = null;
@@ -385,10 +387,12 @@
 
             function typeStageHint(text, speed = 65) {
                 resetStageHint();
+                const token = hintToken;
                 stageHintEl.style.opacity = "1";
                 let i = 0;
 
                 function tick() {
+                    if (token !== hintToken) return;
                     i++;
                     stageHintEl.textContent = text.slice(0, i);
                     if (i < text.length) {
