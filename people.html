@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>People | 기초모션그래픽디자인</title>
+        <meta name="description" content="서울여자대학교 산업디자인학과 '기초모션그래픽디자인' 수업의 2학기 제작자 목록입니다.">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            @font-face {
+                font-family: 'BrandFont';
+                src: local('Inter Variable'), local('Inter');
+                font-weight: 100 700;
+                font-style: normal;
+                unicode-range: U+0000-00FF, U+2000-206F, U+2070-218F, U+2C60-2C7F, U+A720-A7FF;
+            }
+
+            :root {
+                --edge: 24px;
+                --nav-height: 48px;
+                --footer-height: 42px;
+                --bg-color: #ffffff;
+                --text-color: #141414;
+                --muted-color: #5b5b5b;
+                --accent-color: #f24133;
+                --border-color: #dcdcdc;
+                --kr-weight: 400;
+                --font-sans: 'BrandFont', 'Inter', 'Noto Sans KR', sans-serif;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: var(--font-sans);
+                letter-spacing: -0.015em;
+                font-synthesis-weight: none;
+            }
+
+            html,
+            body {
+                height: 100%;
+                background-color: var(--accent-color);
+                color: #ffffff;
+                font-weight: var(--kr-weight);
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            body.is-detail {
+                background-color: var(--bg-color);
+                color: var(--text-color);
+            }
+
+            nav {
+                position: relative;
+                z-index: 40;
+                height: var(--nav-height);
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                align-items: center;
+                justify-items: center;
+                gap: clamp(16px, 4vw, 72px);
+                padding: 0 var(--edge);
+                font-size: 15px;
+                font-weight: var(--kr-weight);
+                background-color: var(--accent-color);
+                color: #ffffff;
+            }
+
+            body.is-detail nav {
+                background-color: var(--bg-color);
+                color: var(--text-color);
+            }
+
+            nav a {
+                color: inherit;
+                text-decoration: none;
+                padding: 4px 8px;
+                white-space: nowrap;
+                font-weight: var(--kr-weight);
+            }
+
+            nav a:hover,
+            nav a.current {
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+            /* 1. 제작자 목록 뷰 */
+            .people-list-view {
+                height: calc(100vh - var(--nav-height) - var(--footer-height));
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: clamp(56px, 11vh, 120px) var(--edge) clamp(72px, 13vh, 148px);
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .people-list-view::-webkit-scrollbar {
+                display: none;
+            }
+
+            body.is-detail .people-list-view {
+                display: none;
+            }
+
+            .people-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: clamp(10px, 1.6vh, 18px);
+            }
+
+            .person-btn {
+                border: none;
+                background: none;
+                color: #ffffff;
+                font-size: clamp(15px, 1.35vw, 19px);
+                font-weight: var(--kr-weight);
+                line-height: 1.45;
+                cursor: pointer;
+                padding: 4px 16px;
+                transform: translateZ(0) scale(1);
+                transform-origin: center center;
+                will-change: transform, opacity;
+                transition:
+                    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                    color 0.28s ease;
+                text-align: center;
+            }
+
+            .person-btn:hover,
+            .person-btn:focus-visible {
+                color: #ffffff;
+                transform: translateZ(0) scale(1.22);
+                outline: none;
+            }
+
+            /* 2. 상세 뷰 */
+            .person-detail-view {
+                display: none;
+                min-height: calc(100vh - var(--nav-height) - var(--footer-height));
+                padding: 24px var(--edge) 68px;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+            }
+
+            body.is-detail .person-detail-view {
+                display: flex;
+            }
+
+            .back-btn {
+                position: absolute;
+                top: 16px;
+                left: var(--edge);
+                border: 1px solid var(--border-color);
+                background: var(--bg-color);
+                color: var(--text-color);
+                font-size: 13px;
+                font-weight: var(--kr-weight);
+                padding: 6px 12px;
+                cursor: pointer;
+                transition:
+                    color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                    background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .back-btn:hover,
+            .back-btn:focus-visible {
+                background-color: var(--accent-color);
+                color: #ffffff;
+                border-color: var(--accent-color);
+                outline: none;
+            }
+
+            .person-card {
+                width: 100%;
+                max-width: 680px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 28px;
+            }
+
+            .person-meta {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .person-name {
+                font-size: clamp(18px, 1.8vw, 22px);
+                font-weight: var(--kr-weight);
+                line-height: 1.4;
+                color: var(--text-color);
+            }
+
+            .person-dept {
+                font-size: clamp(14px, 1.3vw, 16px);
+                font-weight: var(--kr-weight);
+                line-height: 1.5;
+                color: var(--muted-color);
+            }
+
+            .person-thumb-link {
+                display: block;
+                width: 100%;
+                max-width: 560px;
+                aspect-ratio: 16 / 9;
+                background-color: #000000;
+                overflow: hidden;
+                text-decoration: none;
+            }
+
+            .person-thumb-link img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .person-thumb-link:hover img {
+                transform: scale(1.02);
+            }
+
+            .person-work-title {
+                font-size: 13px;
+                color: var(--muted-color);
+                text-align: center;
+            }
+
+            .person-work-title .en {
+                font-family: 'Inter', sans-serif;
+                font-weight: 400;
+            }
+
+            footer {
+                position: fixed;
+                z-index: 30;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--footer-height);
+                padding: 0 var(--edge);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                text-align: right;
+                font-size: 11px;
+                font-weight: var(--kr-weight);
+                color: #ffffff;
+                background-color: var(--accent-color);
+                pointer-events: none;
+            }
+
+            body.is-detail footer {
+                color: var(--text-color);
+                background-color: var(--bg-color);
+            }
+
+            @media (max-width: 700px) {
+                .person-btn {
+                    font-size: 16px;
+                }
+
+                .person-btn:hover,
+                .person-btn:focus-visible {
+                    transform: translateZ(0) scale(1.16);
+                }
+
+                .back-btn {
+                    top: 12px;
+                }
+
+                .person-detail-view {
+                    padding-top: 64px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="people.html" class="current">People</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <main class="people-list-view" aria-label="2학기 제작자 목록">
+            <ul class="people-list" id="peopleList"></ul>
+        </main>
+
+        <section class="person-detail-view" id="personDetailView" aria-label="제작자 상세">
+            <button type="button" class="back-btn" id="backToListBtn">← 목록으로</button>
+            <div class="person-card">
+                <div class="person-meta">
+                    <h1 class="person-name" id="personName"></h1>
+                    <p class="person-dept" id="personDept"></p>
+                </div>
+                <a class="person-thumb-link" id="personThumbLink" href="work.html">
+                    <img id="personThumbImg" src="만두아저씨배경4.png" alt="작업 썸네일">
+                </a>
+                <p class="person-work-title" id="personWorkTitle"></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 서울여자대학교 산업디자인학과. 모든 권리 보유.</p>
+        </footer>
+
+        <script>
+            const DEFAULT_IMG = "만두아저씨배경4.png";
+
+            const people = [
+                {
+                    name: "게렐에르데네네물링",
+                    dept: "산업디자인학과",
+                    title: "sprats",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "김시윤",
+                    dept: "디지털미디어학과",
+                    title: "사고의 정지",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "김예빈",
+                    dept: "데이터사이언스학과",
+                    title: "시차",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "김하림",
+                    dept: "언론영상학부",
+                    title: "전위",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "김하늘",
+                    dept: "산업디자인학과",
+                    title: "감정 자판기",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "남윤서",
+                    dept: "공예전공",
+                    title: "불안, 실타래",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "띠리윈딴",
+                    dept: "산업디자인학과",
+                    title: "BECOMING",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "박시현",
+                    dept: "시각디자인전공",
+                    title: "Charlie and the Chocolate Factory",
+                    youtubeUrl: "https://youtu.be/5zgsiZ0sqbs?si=qGG7CfDXAEYwC_UP"
+                },
+                {
+                    name: "박주하",
+                    dept: "산업디자인학과",
+                    title: "세이브 포인트",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "박해밀",
+                    dept: "산업디자인학과",
+                    title: "소금의 여정",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "배나윤",
+                    dept: "공예전공",
+                    title: "HAND SIGN",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "셀렝그",
+                    dept: "산업디자인학과",
+                    title: "The last leaf",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "수크바톨오윤빌렉",
+                    dept: "패션산업학과",
+                    title: "SHAPE OF EMOTIONS",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "신비",
+                    dept: "산업디자인학과",
+                    title: "SKIP A TURN!",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "에르엠바타르 보양후",
+                    dept: "패션산업학과",
+                    title: "ELEMENTAL",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "이채현",
+                    dept: "산업디자인학과",
+                    title: "모두의 소원에서부터 하나의 염원으로",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "이지호",
+                    dept: "산업디자인학과",
+                    title: "ROOM",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "장서은",
+                    dept: "산업디자인학과",
+                    title: "길을 잃을 자유",
+                    youtubeUrl: "https://www.youtube.com/"
+                },
+                {
+                    name: "채부연",
+                    dept: "산업디자인학과",
+                    title: "끝나지 않는 여름",
+                    youtubeUrl: "https://www.youtube.com/"
+                }
+            ].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+
+            function extractYouTubeId(url) {
+                if (!url) return null;
+                try {
+                    const parsed = new URL(url);
+                    if (parsed.hostname.includes("youtu.be")) {
+                        return parsed.pathname.split("/").filter(Boolean)[0] || null;
+                    }
+                    if (parsed.hostname.includes("youtube.com")) {
+                        if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
+                        const parts = parsed.pathname.split("/").filter(Boolean);
+                        if (parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") {
+                            return parts[1] || null;
+                        }
+                    }
+                } catch (_) {
+                    return null;
+                }
+                return null;
+            }
+
+            function getThumbCandidates(url) {
+                const id = extractYouTubeId(url);
+                if (!id) return [DEFAULT_IMG];
+                return [
+                    `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
+                    `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+                    DEFAULT_IMG
+                ];
+            }
+
+            function setImgWithFallback(imgEl, candidates) {
+                const list = [...candidates];
+                let idx = 0;
+                imgEl.onerror = () => {
+                    idx += 1;
+                    if (idx < list.length) {
+                        imgEl.src = list[idx];
+                    } else {
+                        imgEl.onerror = null;
+                    }
+                };
+                imgEl.src = list[0];
+            }
+
+            function formatTitleWithEnSpan(title) {
+                return title.replace(
+                    /([A-Za-z0-9!?.,:;'"()\-–—&/]+(?:\s+[A-Za-z0-9!?.,:;'"()\-–—&/]+)*)/g,
+                    '<span class="en">$1</span>'
+                );
+            }
+
+            const peopleListEl = document.getElementById("peopleList");
+            const personNameEl = document.getElementById("personName");
+            const personDeptEl = document.getElementById("personDept");
+            const personThumbLinkEl = document.getElementById("personThumbLink");
+            const personThumbImgEl = document.getElementById("personThumbImg");
+            const personWorkTitleEl = document.getElementById("personWorkTitle");
+            const backToListBtnEl = document.getElementById("backToListBtn");
+
+            function openPersonDetail(person) {
+                personNameEl.textContent = person.name;
+                personDeptEl.textContent = person.dept;
+                personThumbLinkEl.href = `work.html?work=${encodeURIComponent(person.title)}`;
+                setImgWithFallback(personThumbImgEl, getThumbCandidates(person.youtubeUrl));
+                personThumbImgEl.alt = `${person.title} 썸네일`;
+                personWorkTitleEl.innerHTML = formatTitleWithEnSpan(person.title);
+                document.body.classList.add("is-detail");
+                window.scrollTo(0, 0);
+            }
+
+            function closePersonDetail() {
+                document.body.classList.remove("is-detail");
+            }
+
+            people.forEach((person) => {
+                const li = document.createElement("li");
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "person-btn";
+                btn.textContent = person.name;
+                btn.addEventListener("click", () => openPersonDetail(person));
+                li.appendChild(btn);
+                peopleListEl.appendChild(li);
+            });
+
+            backToListBtnEl.addEventListener("click", closePersonDetail);
+        </script>
+    </body>
+</html>

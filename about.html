@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About | 기초모션그래픽디자인</title>
+        <meta name="description" content="서울여자대학교 산업디자인학과 '기초모션그래픽디자인' 수업의 작업물들을 담은 웹사이트입니다.">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            @font-face {
+                font-family: 'BrandFont';
+                src: local('Inter Variable'), local('Inter');
+                font-weight: 100 700;
+                font-style: normal;
+                unicode-range: U+0000-00FF, U+2000-206F, U+2070-218F, U+2C60-2C7F, U+A720-A7FF;
+            }
+
+            :root {
+                --edge: 24px;
+                --nav-height: 48px;
+                --footer-height: 42px;
+                --bg-color: #ffffff;
+                --text-color: #141414;
+                --sky-color: #4da9ff;
+                --accent-color: #f24133;
+                --kr-weight: 400;
+                --font-sans: 'BrandFont', 'Inter', 'Noto Sans KR', sans-serif;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: var(--font-sans);
+                letter-spacing: -0.015em;
+                font-synthesis-weight: none;
+            }
+
+            html,
+            body {
+                height: 100%;
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                font-weight: var(--kr-weight);
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            nav {
+                position: relative;
+                z-index: 40;
+                height: var(--nav-height);
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                align-items: center;
+                justify-items: center;
+                gap: clamp(16px, 4vw, 72px);
+                padding: 0 var(--edge);
+                font-size: 15px;
+                font-weight: var(--kr-weight);
+                background-color: var(--bg-color);
+            }
+
+            nav a {
+                color: var(--text-color);
+                text-decoration: none;
+                padding: 4px 8px;
+                white-space: nowrap;
+                font-weight: var(--kr-weight);
+            }
+
+            nav a:hover,
+            nav a.current {
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+            .about-stage {
+                min-height: calc(100vh - var(--nav-height) - var(--footer-height));
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 40px var(--edge) 60px;
+                gap: clamp(32px, 5vw, 56px);
+            }
+
+            .semester-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: clamp(20px, 4.5vw, 64px);
+                width: 100%;
+                max-width: 1120px;
+            }
+
+            .sem-num {
+                font-family: 'Inter', sans-serif;
+                font-size: clamp(110px, 20vw, 290px);
+                font-weight: 400;
+                line-height: 0.85;
+                user-select: none;
+                flex-shrink: 0;
+            }
+
+            .sem-num.sem1 {
+                color: var(--sky-color);
+            }
+
+            .sem-num.sem2 {
+                color: var(--accent-color);
+            }
+
+            .divider {
+                width: clamp(32px, 6vw, 84px);
+                height: 1px;
+                background-color: var(--text-color);
+                flex-shrink: 0;
+            }
+
+            .center-label {
+                font-family: 'Inter', sans-serif;
+                font-size: clamp(15px, 1.6vw, 22px);
+                font-weight: 400;
+                line-height: 1.25;
+                text-align: center;
+                color: var(--text-color);
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .about-desc {
+                text-align: center;
+                font-size: clamp(13px, 1.1vw, 15px);
+                font-weight: var(--kr-weight);
+                line-height: 1.7;
+                color: var(--text-color);
+                word-break: keep-all;
+                max-width: 680px;
+            }
+
+            footer {
+                position: fixed;
+                z-index: 30;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--footer-height);
+                padding: 0 var(--edge);
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                text-align: right;
+                font-size: 11px;
+                font-weight: var(--kr-weight);
+                color: var(--text-color);
+                pointer-events: none;
+            }
+
+            @media (max-width: 700px) {
+                .semester-row {
+                    gap: clamp(12px, 3vw, 24px);
+                }
+
+                .sem-num {
+                    font-size: clamp(72px, 22vw, 120px);
+                }
+
+                .divider {
+                    width: clamp(18px, 6vw, 36px);
+                }
+
+                .center-label {
+                    font-size: clamp(13px, 3.6vw, 16px);
+                }
+
+                .about-desc {
+                    font-size: 13px;
+                    line-height: 1.65;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="people.html">People</a>
+            <a href="about.html" class="current">About</a>
+        </nav>
+
+        <main class="about-stage">
+            <div class="semester-row">
+                <span class="sem-num sem1">1</span>
+                <span class="divider" aria-hidden="true"></span>
+                <p class="center-label">Works by<br>Semester</p>
+                <span class="divider" aria-hidden="true"></span>
+                <span class="sem-num sem2">2</span>
+            </div>
+
+            <p class="about-desc">
+                서울여자대학교 산업디자인학과의 작업을 기록하고 공유하는 온라인 아카이브입니다.<br>
+                다양한 주제와 관점에서 출발한 작업들을 모아 디자인을 탐구하는 서로 다른 방식과 가능성을 소개합니다.
+            </p>
+        </main>
+
+        <footer>
+            <p>© 2025 서울여자대학교 산업디자인학과. 모든 권리 보유.</p>
+        </footer>
+    </body>
+</html>
